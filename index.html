@@ -1,0 +1,339 @@
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    :root {
+        font-size: 10px;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    h1, h2, h3, h4, h5, h6, p {
+        color: rgb(230, 230, 230);
+        font-family: "Montserrat", sans-serif;
+    }
+
+    h1 {
+        font-size: 4.5rem;
+        margin-bottom: 2rem;
+    }
+
+    h2 {
+        font-size: 3.5rem;
+        margin-bottom: 2rem;
+    }
+
+    p {
+        font-size: 2rem;
+        line-height: 3rem;
+        margin-bottom: 1rem;
+        overflow: hidden;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: black;
+        position: relative;
+    }
+
+    .background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .squares {
+        display: grid;
+        --count: 1;
+        grid-template-columns: repeat( var(--count), 1fr);
+        gap: 1vmax;
+        min-width: calc(100vmax - 1.5rem);
+        min-height: 100vmax;
+        perspective: 50rem;
+        overflow: hidden;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .sq {
+        border-radius: 10%;
+        width: 100%;
+        height: 100%;
+        background: rgba(calc(255 - 255 * var(--rot-fr)), calc(150 - 75 * var(--rot-fr)), 0, 1);
+        position: relative;
+        z-index: calc(1000 - 1000 * var(--rot-fr));
+
+        --vectX: 0;
+        --vectY: 0;
+        --rot-fr: 1;
+        transform: rotate3d(var(--vectX), var(--vectY), 0, calc(var(--rot-fr) * 80deg)) translate3d(0,0, calc(-5rem * var(--rot-fr)));
+    }
+
+    main {
+        display: flex;
+        flex-flow: column;
+        align-items: center;
+        gap: 5rem;
+        padding: 5rem 0;
+        margin: 0 auto;
+    }
+
+    section {
+        position: relative;
+        z-index: 100;
+        width: 80vw;
+        max-width: 160rem;
+        border: solid 0.2rem rgb(180, 0, 0);
+        padding: 2rem;
+        background: rgba(0,0,0,0.8);
+    }
+
+    .two_col {
+        column-count: 2;
+        column-gap: 2vmax;
+    }
+
+    section .shell div {
+        margin-bottom: 4rem;
+    }
+
+    section .shell div:last-child {
+        margin-bottom: 0;
+    }
+</style>
+
+<body>
+    <div class="background">
+        <div class="squares">
+        </div>
+    </div>
+
+    <main>
+        <section>
+            <div class="shell">
+                <h1>Here be a main heading!</h1>
+
+                <div class="two_col">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                </div>
+
+                <h2>Here be a slightly less main heading.</h2>
+
+                <div class="two_col">
+                    <img src="https://varnacitycard.com/wp-content/uploads/2019/01/History-Of-Varna-6000-Years-In-1500-Words.jpg" alt="Some alt text">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <p>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit, sed do eiusmod tempor</strong> incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore <em>et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip</em> ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="shell">
+                <h2>Here be a slightly less main heading.</h2>
+
+                <div class="two_col">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit, sed do eiusmod tempor incididunt ut</strong> labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                    <img src="https://www.aviontourism.com/images/1920-900-fix/d9df40f5-9abc-452a-ac82-8836c71b2ee5" alt="Some more alt">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                </div>
+
+                <div class="two_col">
+                    <p>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit</strong>, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="shell">
+                <h2>Here be a slightly less main heading.</h2>
+                <img src="https://images.musement.com/cover/0002/04/varna-city-jpg_header-103259.jpeg" alt="You reading alts? You blind or something?">
+                <div class="two_col">
+                    <p>Lorem ipsum dolor sit amet, <strong>consectetur adipiscing elit</strong>, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+<script>
+    function sel(selector) {
+        return document.querySelector(selector);
+    }
+
+    function selAll(selector) {
+        return document.querySelectorAll(selector);
+    }
+
+    let squareCont = sel(".squares");
+    let count = 10;
+    squareCont.style.setProperty("--count", count);
+    for (let i = 0; i < count * count; i++) {
+        let newSquare = document.createElement("div");
+        newSquare.classList.add("sq");
+        squareCont.appendChild(newSquare);
+    }
+
+    requestAnimationFrame(sunflower);
+    let mouseX = 0;
+    let mouseY = 0;
+    let mousePrevX = 0;
+    let mousePrevY = 0;
+    let speed = 0;
+    let moving = false;
+
+    let easeTime = 5000;
+
+    let cont;
+    let diag;
+    let allSquares = selAll(".sq");
+    let allCenters = [];
+
+    function recalc() {
+        cont = squareCont.getBoundingClientRect();
+        diag = Math.sqrt(cont.width * cont.width + cont.height * cont.height);
+        allCenters = [];
+
+        allSquares.forEach(function(el) {
+            let rect = el.getBoundingClientRect();
+            allCenters.push({
+                x: rect.width / 2 + rect.x - cont.x,
+                y: rect.height / 2 + rect.y - cont.y,
+            })
+        });
+    }
+    recalc();
+    let prevTime = 0;
+
+    function easeOutElastic( t, magnitude = 0.9 ) {
+        
+        if( t === 0 || t === 1 ) {
+            return t;
+        }
+        
+        const p = 1 - magnitude;
+        const scaledTime = t * 2;
+
+        const s = p / ( 2 * Math.PI ) * Math.asin( 1 );
+        return (
+            Math.pow( 2, -10 * scaledTime ) *
+            Math.sin( ( scaledTime - s ) * ( 2 * Math.PI ) / p )
+        ) + 1;
+
+    }
+
+    let progress = 0;
+    let spedUp = false;
+    let newSpeed = 0;
+
+    let diffX = 0;
+    let diffY = 0;
+    let diffDist = 0;
+
+    function sunflower(timeStamp) {
+        //console.log(mouseX, mouseY);
+        let fact = easeOutElastic(progress);
+        if (prevTime !== 0 && spedUp && progress <= 1) {
+            progress += (timeStamp - prevTime) / easeTime;
+
+            newSpeed = speed - speed * fact;
+            console.log(newSpeed);
+
+            if (progress > 1) {
+                spedUp = false;
+            }
+        }
+
+        let vector;
+
+        for (let i = 0; i < allSquares.length; i++) {
+            vector = {//X and Y are swapped and one is multiplied by -1 to get a perpendicular vector
+                y: (allCenters[i].x - mouseX + diffX - diffX * fact) * -1,
+                x: (allCenters[i].y - mouseY + diffY - diffY * fact) * 1,
+                dist: Math.sqrt((mouseX - allCenters[i].x) * (mouseX - allCenters[i].x) + (mouseY - allCenters[i].y) * (mouseY - allCenters[i].y))
+            };
+
+            allSquares[i].style.setProperty("--vectX", vector.x);
+            allSquares[i].style.setProperty("--vectY", vector.y);
+            allSquares[i].style.setProperty("--rot-fr", vector.dist / diag);
+        }
+
+        prevTime = timeStamp;
+        requestAnimationFrame(sunflower);
+    }
+
+    let spX;
+    let spY;
+    let lastSp;
+    window.addEventListener("mousemove", function(e) {
+        //console.log(e);
+        if (mousePrevX === 0 || mousePrevY === 0) {
+            mouseX = e.clientX - cont.x;
+            mouseY = e.clientY - cont.y;
+            mousePrevX = mouseX;
+            mousePrevY = mouseY;
+            return;
+        }
+
+        moving = true;
+        mousePrevX = mouseX;
+        mousePrevY = mouseY;
+
+        mouseX = e.clientX - cont.x;
+        mouseY = e.clientY - cont.y;
+
+        spX = mouseX - mousePrevX;//they are then raised to the power of 2
+        spY = mouseY - mousePrevY;
+        lastSp = Math.sqrt(spX * spX + spY * spY);
+        if (speed < lastSp || lastSp > newSpeed) {
+            speed = lastSp;
+            progress = 0;
+            spedUp = true;
+
+            diffX = spX;
+            diffY = spY;
+            diffDist = 0;
+            console.log(speed);
+        }
+    });
+
+    let wait = false;
+    window.addEventListener("resize", function(e) {
+        if (wait) {
+            return;
+        }
+
+        wait = true;
+        setTimeout(function() {
+            recalc();
+            wait = false;
+        }, 200);
+        
+    });
+</script>
